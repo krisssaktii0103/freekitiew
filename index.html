@@ -3,392 +3,690 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Halo dari Reza</title>
+  <title>Website Interaktif Pink & Cokelat</title>
   <style>
     :root {
-      --bg-1: #f7ece8;
-      --bg-2: #ead8d0;
-      --card: #fffaf7;
-      --ink: #3a261e;
-      --muted: #7a5c50;
-      --accent: #b86f62;
-      --accent-dark: #8c4f44;
-      --line: #e4cfc6;
+      --bg-pink: #f8e3eb;
+      --bg-cream: #fcf7f4;
+      --card: #fffaf8;
+      --inner-card: #ffffff;
+      --ink: #38221b;
+      --muted: #6e5850;
+      --line: #ebd8d1;
+      --chip-bg: #ffffff;
+      --chip-border: #ead5cd;
+      --badge-bg: #f6e1e9;
+      --choco-1: #6b4335;
+      --choco-2: #41261d;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, #f4d6e3 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, #f1dbe4 0%, transparent 42%),
+        linear-gradient(135deg, #f7e4ec 0%, #f9eff2 52%, #f4e6eb 100%);
       color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 20px 16px 36px;
+      overflow-x: hidden;
     }
 
-    .app {
-      width: 100%;
-      max-width: 500px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px 24px 24px;
-      box-shadow: 0 16px 40px rgba(58, 38, 30, 0.08);
-      position: relative;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .progress-wrap {
-      flex: 1;
-      height: 6px;
-      background: #efe2dc;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 25%;
-      background: var(--accent);
-      transition: width 0.35s ease;
-    }
-
+    /* Tombol Lagu Pojok Kanan Atas */
     .audio-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
+      padding: 8px 14px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(56, 34, 27, 0.08);
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s ease;
+    }
+    .audio-btn:active { transform: scale(0.96); }
+    .audio-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+
+    /* Wrapper & Progress Bawah */
+    .wrapper {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 24px;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(235, 216, 209, 0.85);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 50px rgba(84, 52, 41, 0.09);
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
     }
 
     .slide {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: fadeUp 0.35s ease;
     }
-
     .slide.active { display: block; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .stage {
-      height: 140px;
-      background: #efe3de;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      position: relative;
+    .pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: #6b3b4a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
+    .center { text-align: center; }
 
-    h1, h2 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      line-height: 1.3;
+    /* Tombol Cokelat Gradasi */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
       font-weight: 600;
+      color: #fff;
+      background: linear-gradient(180deg, var(--choco-1) 0%, var(--choco-2) 100%);
+      box-shadow: 0 8px 20px rgba(65, 38, 29, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
 
-    p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .game-area {
-      height: 220px;
-      background: #efe3de;
+    .btn-secondary {
       border: 1px solid var(--line);
-      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover { background: #fbf4f1; }
+
+    /* Stage Pixel Intro */
+    .stage {
+      height: 152px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #faeef2 0%, #f6e7ed 84%, #dfd4d2 84%, #dfd4d2 100%);
+      border: 1px solid var(--line);
       position: relative;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .walker {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateX(-50%);
+      animation: walkCycle 6s ease-in-out infinite;
+    }
+
+    @keyframes walkCycle {
+      0% { transform: translateX(-140px); }
+      35% { transform: translateX(-50%); }
+      65% { transform: translateX(-50%); }
+      85% { transform: translateX(35px); }
+      100% { transform: translateX(-140px); }
+    }
+
+    .halo-bubble {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #4d342c;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 0 rgba(56, 34, 27, 0.1);
+      animation: bob 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes bob {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    .pixel-svg {
+      width: 64px;
+      height: 72px;
+      shape-rendering: crispEdges;
+      animation: stepBounce 0.45s steps(2) infinite;
+    }
+
+    @keyframes stepBounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-2px); }
+    }
+
+    .inner-box {
+      background: var(--inner-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .inner-box h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .inner-box p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .inner-box p:last-child { margin-bottom: 0; }
+
+    /* Slide 2: Mini Game */
+    .game-desc {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #faebf1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .game-canvas {
+      width: 100%;
+      height: 230px;
+      background: linear-gradient(180deg, #fff5f8 0%, #f9ebf0 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 12px;
       touch-action: none;
     }
 
-    .basket {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 16px;
-      background: var(--accent-dark);
-      border-radius: 4px;
+    .game-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .drop {
-      position: absolute;
-      top: -20px;
-      width: 16px;
-      height: 16px;
-      background: var(--accent);
-      border-radius: 4px;
+    .skip-link {
+      display: inline-block;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
-    .field { margin-bottom: 16px; }
-    label {
+    /* Slide 3: Sedikit tentang kamu */
+    .slide-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .slide-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .q-label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
       color: var(--ink);
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .chip {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-size: 12px;
-      cursor: pointer;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
       color: var(--ink);
-      transition: all 0.2s;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-
     .chip.selected {
-      background: var(--accent);
+      background: var(--choco-2);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--choco-2);
     }
 
-    input, textarea {
+    .text-input {
       width: 100%;
       border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
       font-family: inherit;
+      color: var(--ink);
+      background: #fffdfd;
+      outline: none;
     }
+    .text-input:focus { border-color: var(--choco-1); }
 
-    textarea { min-height: 72px; resize: vertical; }
-
-    .actions {
-      display: flex;
+    /* Slide 4: Meetup Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 18px;
+      margin-bottom: 14px;
     }
 
-    button.primary {
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.ghost {
+    .choice-btn {
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn.selected {
+      background: var(--choco-2);
+      color: #fff;
+      border-color: var(--choco-2);
+    }
+
+    /* Slide 5: Terakhir */
+    .final-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+
+    .final-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 20px;
+      margin: -6px 0 14px;
     }
 
     .final-arena {
       position: relative;
-      min-height: 130px;
-      background: #efe3de;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin-top: 14px;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       gap: 12px;
+      min-height: 58px;
+    }
+
+    #btnIya {
+      width: auto;
+      min-width: 118px;
+      padding: 13px 28px;
     }
 
     #btnTidak {
+      min-width: 118px;
+      padding: 13px 24px;
+      background: #fff;
       position: relative;
-      transition: transform 0.15s ease;
+      z-index: 5;
+      transition: transform 0.16s ease;
     }
 
-    .hint-text {
-      margin-top: 10px;
+    /* Ringkasan Setelah Iya */
+    .summary-box {
+      display: none;
+      margin-top: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
       font-size: 13px;
-      color: var(--accent-dark);
-      min-height: 18px;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: var(--ink);
+    }
+
+    /* Progress bar bawah */
+    .footer-progress {
+      margin-top: 14px;
+      padding: 0 4px;
+    }
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
       font-weight: 500;
     }
-
-    .note-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #efe3de;
-      border: 1px solid var(--line);
-      font-size: 13px;
-      white-space: pre-line;
-      display: none;
+    .track {
+      width: 100%;
+      height: 5px;
+      background: #e8dce0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #b57c8c 0%, #4b2b21 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
   </style>
 </head>
 <body>
-  <audio id="bgMusic" src="./lagu.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="./lagu.mp3" autoplay loop preload="auto"></audio>
 
-  <main class="app">
-    <div class="topbar">
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
+  <button class="audio-btn" id="audioToggle" type="button">
+    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <span id="audioText">Putar lagu</span>
+  </button>
+
+  <div class="wrapper">
+    <main class="card" id="mainCard">
+      <!-- Slide 1: INTRO -->
+      <section class="slide active" data-step="0">
+        <div class="center">
+          <span class="pill">INTRO</span>
+        </div>
+
+        <div class="stage">
+          <div class="walker">
+            <div class="halo-bubble">halo</div>
+            <svg class="pixel-svg" viewBox="0 0 16 18" shape-rendering="crispEdges" aria-label="Karakter pixel Reza">
+              <!-- Rambut -->
+              <rect x="3" y="1" width="10" height="3" fill="#3a231c"/>
+              <rect x="2" y="3" width="2" height="2" fill="#3a231c"/>
+              <rect x="12" y="3" width="2" height="2" fill="#3a231c"/>
+              <!-- Wajah -->
+              <rect x="4" y="4" width="8" height="5" fill="#f7d5bd"/>
+              <!-- Mata & Pipi -->
+              <rect x="5" y="6" width="1" height="1" fill="#2d1a14"/>
+              <rect x="10" y="6" width="1" height="1" fill="#2d1a14"/>
+              <rect x="4" y="7" width="1" height="1" fill="#eb9aa9"/>
+              <rect x="11" y="7" width="1" height="1" fill="#eb9aa9"/>
+              <rect x="7" y="7" width="2" height="1" fill="#a86454"/>
+              <!-- Baju Pink -->
+              <rect x="4" y="9" width="8" height="5" fill="#e89cb1"/>
+              <rect x="2" y="10" width="2" height="3" fill="#e89cb1"/>
+              <rect x="12" y="10" width="2" height="3" fill="#e89cb1"/>
+              <rect x="2" y="13" width="2" height="1" fill="#f7d5bd"/>
+              <rect x="12" y="13" width="2" height="1" fill="#f7d5bd"/>
+              <!-- Kaki Cokelat -->
+              <rect x="4" y="14" width="3" height="3" fill="#46281f"/>
+              <rect x="9" y="14" width="3" height="3" fill="#46281f"/>
+              <rect x="3" y="16" width="4" height="1" fill="#2d1a14"/>
+              <rect x="9" y="16" width="4" height="1" fill="#2d1a14"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="inner-box">
+          <h2>Halo.</h2>
+          <p>Halo, perkenalkan nama aku Reza.</p>
+          <p>
+            Sebenarnya udah tahu kamu dari lama, cuma selama ini sebatas lewat postingan,
+            live TikTok kamu, atau live TikTok teman kamu aja tanpa tahu kehidupan pribadi kamu.
+            Baru sekarang berani buat nge-chat dan ngajak temenan.
+          </p>
+        </div>
+
+        <button class="btn-primary" id="btnToGame" type="button">Lanjut</button>
+      </section>
+
+      <!-- Slide 2: MINI GAME -->
+      <section class="slide" data-step="1">
+        <p class="game-desc">
+          Geser keranjang ke kiri atau kanan untuk menangkap kopi, bintang, dan cookie pixel yang jatuh.
+        </p>
+
+        <div class="game-hud">
+          <span id="scoreText">0 / 8</span>
+          <span>PLAY</span>
+        </div>
+
+        <canvas class="game-canvas" id="gameCanvas" width="380" height="230"></canvas>
+
+        <div class="game-controls">
+          <button class="btn-secondary" id="moveLeft" type="button">Kiri</button>
+          <button class="btn-secondary" id="moveRight" type="button">Kanan</button>
+        </div>
+
+        <div class="center">
+          <button class="skip-link" id="btnSkipGame" type="button">Lewati</button>
+        </div>
+      </section>
+
+      <!-- Slide 3: SEDIKIT TENTANG KAMU -->
+      <section class="slide" data-step="2">
+        <div class="center">
+          <h2 class="slide-title">Sedikit tentang kamu</h2>
+          <p class="slide-sub">Pilih atau ketik bebas aja.</p>
+        </div>
+
+        <div class="q-card">
+          <span class="q-label">Musik favorit (genre / lagu / musisi)</span>
+          <div class="chips" data-group="musik">
+            <button type="button" class="chip">Pop</button>
+            <button type="button" class="chip">Indie</button>
+            <button type="button" class="chip">R&amp;B</button>
+            <button type="button" class="chip">K-Pop</button>
+            <button type="button" class="chip">Lo-fi</button>
+          </div>
+          <input class="text-input" id="inputMusik" type="text" placeholder="Atau tulis lagu / musisi favorit..." />
+        </div>
+
+        <div class="q-card">
+          <span class="q-label">Film atau series yang lagi disuka</span>
+          <div class="chips" data-group="film">
+            <button type="button" class="chip">Komedi</button>
+            <button type="button" class="chip">Drama</button>
+            <button type="button" class="chip">Action</button>
+            <button type="button" class="chip">Animasi</button>
+            <button type="button" class="chip">Thriller</button>
+          </div>
+          <input class="text-input" id="inputFilm" type="text" placeholder="Atau tulis judul film / series..." />
+        </div>
+
+        <div class="q-card">
+          <span class="q-label">Makanan favorit</span>
+          <div class="chips" data-group="makanan">
+            <button type="button" class="chip">Mie / Bakso</button>
+            <button type="button" class="chip">Jepang</button>
+            <button type="button" class="chip">Street Food</button>
+            <button type="button" class="chip">Dessert</button>
+          </div>
+          <input class="text-input" id="inputMakanan" type="text" placeholder="Atau tulis makanan favorit..." />
+        </div>
+
+        <button class="btn-primary" id="btnToNext" type="button">Lanjut</button>
+      </section>
+
+      <!-- Slide 4: NEXT -->
+      <section class="slide center" data-step="3">
+        <span class="pill">NEXT</span>
+        <h2 class="slide-title" style="font-size: 22px; margin-bottom: 18px;">
+          Kalau suatu saat kita memang bisa ketemu, kamu maunya gimana?
+        </h2>
+
+        <div class="grid-2" id="meetupGrid">
+          <button type="button" class="choice-btn">Ngopi santai</button>
+          <button type="button" class="choice-btn">Jalan sore</button>
+          <button type="button" class="choice-btn">Makan bareng</button>
+          <button type="button" class="choice-btn">Nonton</button>
+        </div>
+
+        <input class="text-input" id="inputKetemu" type="text" placeholder="Atau ide lain..." style="margin-bottom: 16px;" />
+
+        <button class="btn-primary" id="btnToFinal" type="button">Lanjut</button>
+      </section>
+
+      <!-- Slide 5: TERAKHIR -->
+      <section class="slide center" data-step="4">
+        <span class="pill">TERAKHIR</span>
+        <h2 class="slide-title" style="font-size: 25px; margin-bottom: 10px;">
+          Mau berteman nggak?
+        </h2>
+        <p class="final-sub">
+          Yakin nih nggak mau berteman sama orang yang setara Jefri Nichol?
+        </p>
+
+        <div class="final-hint" id="finalHint"></div>
+
+        <div class="final-arena" id="finalArena">
+          <button class="btn-primary" id="btnIya" type="button">Iya</button>
+          <button class="btn-secondary" id="btnTidak" type="button">Tidak</button>
+        </div>
+
+        <div class="summary-box" id="summaryBox"></div>
+        <button class="btn-secondary" id="btnCopy" type="button" style="display:none; width:100%; margin-top:10px;">
+          Salin jawaban
+        </button>
+      </section>
+    </main>
+
+    <div class="footer-progress">
+      <div class="footer-meta">
+        <span id="stepText">1 / 5</span>
+        <span id="percentText">20%</span>
       </div>
-      <button class="audio-btn" id="audioToggle" type="button">Putar lagu</button>
+      <div class="track">
+        <div class="fill" id="progressFill"></div>
+      </div>
     </div>
-
-    <!-- Slide 1: Pembukaan -->
-    <section class="slide active" data-step="0">
-      <div class="stage">
-        <!-- Pixel Art super tajam pakai SVG -->
-        <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
-          <!-- Rambut -->
-          <path d="M4 1h8v2h-8zM3 3h2v2h-2zM11 3h2v2h-2z" fill="#3a261e" />
-          <!-- Muka -->
-          <path d="M4 3h8v6h-8z" fill="#ffdbac" />
-          <!-- Mata -->
-          <rect x="5" y="5" width="2" height="2" fill="#3a261e" />
-          <rect x="9" y="5" width="2" height="2" fill="#3a261e" />
-          <!-- Baju -->
-          <path d="M3 9h10v6h-10z" fill="#4a6fa5" />
-        </svg>
-      </div>
-      <h1>Halo, perkenalkan nama aku Reza.</h1>
-      <p>
-        Sebenarnya aku udah lama tahu kamu dari postingan, live TikTok kamu, atau live teman-teman kamu.
-        Soal kehidupan pribadi kamu sendiri aku belum tahu banyak, dan baru sekarang aku berani nge-chat buat ngajak temenan.
-      </p>
-      <div class="actions">
-        <button class="primary" id="startBtn" type="button">Lanjut</button>
-      </div>
-    </section>
-
-    <!-- Slide 2: Mini Game -->
-    <section class="slide" data-step="1">
-      <h2>Tangkap kotak sampai skor 6</h2>
-      <p>Gerakkan kotak di bawah untuk mengumpulkan poin: <strong id="scoreText">0 / 6</strong></p>
-      <div class="game-area" id="gameArea">
-        <div class="basket" id="basket"></div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="toFormBtn" type="button" disabled>Lanjut</button>
-        <button class="ghost" id="skipGameBtn" type="button">Lewati</button>
-      </div>
-    </section>
-
-    <!-- Slide 3: Pertanyaan (Chips + Input) -->
-    <section class="slide" data-step="2">
-      <h2>Bantu aku kenal kamu</h2>
-      <p>Pilih atau ketik santai aja sesuai keinginan kamu.</p>
-      
-      <div class="field">
-        <label>Musik yang lagi sering kamu denger?</label>
-        <div class="chips" data-target="musik">
-          <span class="chip">Indie</span>
-          <span class="chip">R&B</span>
-          <span class="chip">Pop</span>
-          <span class="chip">Rock</span>
-          <span class="chip">Jazz</span>
-        </div>
-        <input id="musik" type="text" placeholder="Selain itu, suka apa lagi?" />
-      </div>
-
-      <div class="field">
-        <label>Film atau tontonan favorit?</label>
-        <div class="chips" data-target="film">
-          <span class="chip">Action</span>
-          <span class="chip">Romance</span>
-          <span class="chip">Horror</span>
-          <span class="chip">Anime</span>
-          <span class="chip">Series</span>
-        </div>
-        <input id="film" type="text" placeholder="Selain itu, suka apa lagi?" />
-      </div>
-
-      <div class="field">
-        <label>Makanan yang selalu masuk?</label>
-        <div class="chips" data-target="makanan">
-          <span class="chip">Bakso</span>
-          <span class="chip">Mie Ayam</span>
-          <span class="chip">Sate</span>
-          <span class="chip">Sushi</span>
-          <span class="chip">Jajanan Pasar</span>
-        </div>
-        <input id="makanan" type="text" placeholder="Selain itu, suka apa lagi?" />
-      </div>
-
-      <div class="field">
-        <label>Kalau nanti kita ketemu, maunya gimana?</label>
-        <textarea id="ketemu" placeholder="Ngopi sebentar, jalan sore, atau santai aja"></textarea>
-      </div>
-
-      <div class="actions">
-        <button class="ghost" data-back="1" type="button">Kembali</button>
-        <button class="primary" id="toFinalBtn" type="button">Lanjut</button>
-      </div>
-    </section>
-
-    <!-- Slide 4: Penutup -->
-    <section class="slide" data-step="3">
-      <h2>Mau berteman nggak?</h2>
-      <p>Yakin nih nggak mau berteman sama orang yang setara Jefri Nichol?</p>
-      <div class="final-arena" id="finalArena">
-        <button class="primary" id="btnIya" type="button">Iya</button>
-        <button class="ghost" id="btnTidak" type="button">Tidak</button>
-      </div>
-      <div class="hint-text" id="hintText"></div>
-      <div class="note-box" id="resultBox"></div>
-      <div class="actions">
-        <button class="ghost" data-back="2" type="button">Kembali</button>
-      </div>
-    </section>
-  </main>
+  </div>
 
   <script>
     const slides = [...document.querySelectorAll(".slide")];
-    const progressBar = document.getElementById("progressBar");
+    const stepText = document.getElementById("stepText");
+    const percentText = document.getElementById("percentText");
+    const progressFill = document.getElementById("progressFill");
+
     const audio = document.getElementById("bgMusic");
     const audioToggle = document.getElementById("audioToggle");
+    const audioText = document.getElementById("audioText");
 
-    let score = 0;
-    let gameTimer = null;
+    let currentStep = 0;
     let audioCtx = null;
 
+    function updateProgress(step) {
+      const total = slides.length;
+      const pct = Math.round(((step + 1) / total) * 100);
+      stepText.textContent = `${step + 1} / ${total}`;
+      percentText.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+    }
+
     function showSlide(step) {
+      currentStep = step;
       slides.forEach((s, i) => s.classList.toggle("active", i === step));
-      progressBar.style.width = `${((step + 1) / slides.length) * 100}%`;
+      updateProgress(step);
       if (step === 1) startGame();
       else stopGame();
     }
+
+    async function tryPlayAudio() {
+      try {
+        await audio.play();
+        audioText.textContent = "Jeda lagu";
+      } catch (e) {
+        audioText.textContent = "Putar lagu";
+      }
+    }
+
+    window.addEventListener("load", tryPlayAudio);
+    document.addEventListener("pointerdown", () => {
+      if (audio.paused) tryPlayAudio();
+    }, { once: true });
+
+    audioToggle.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        try {
+          await audio.play();
+          audioText.textContent = "Jeda lagu";
+        } catch (err) {
+          audioText.textContent = "Putar lagu";
+        }
+      } else {
+        audio.pause();
+        audioText.textContent = "Putar lagu";
+      }
+    });
 
     function playTing() {
       try {
@@ -409,133 +707,163 @@
       } catch (e) {}
     }
 
-    audioToggle.addEventListener("click", async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          audioToggle.textContent = "Pause lagu";
-        } catch (e) {
-          audioToggle.textContent = "File lagu belum ada";
-        }
-      } else {
-        audio.pause();
-        audioToggle.textContent = "Putar lagu";
-      }
-    });
-
-    document.getElementById("startBtn").addEventListener("click", async () => {
-      try {
-        await audio.play();
-        audioToggle.textContent = "Pause lagu";
-      } catch (e) {}
+    document.getElementById("btnToGame").addEventListener("click", () => {
+      if (audio.paused) tryPlayAudio();
       showSlide(1);
     });
+    document.getElementById("btnSkipGame").addEventListener("click", () => showSlide(2));
+    document.getElementById("btnToNext").addEventListener("click", () => showSlide(3));
+    document.getElementById("btnToFinal").addEventListener("click", () => showSlide(4));
 
-    document.querySelectorAll("[data-back]").forEach((btn) => {
-      btn.addEventListener("click", () => showSlide(Number(btn.dataset.back)));
-    });
-
-    // Logika Chips (Pilihan) & Input
-    const selectedValues = { musik: [], film: [], makanan: [] };
-    document.querySelectorAll(".chips").forEach((chipContainer) => {
-      const fieldName = chipContainer.dataset.target;
-      const inputEl = document.getElementById(fieldName);
-      
-      chipContainer.querySelectorAll(".chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          chip.classList.toggle("selected");
-          const val = chip.textContent.trim();
-          const idx = selectedValues[fieldName].indexOf(val);
-          if (idx > -1) {
-            selectedValues[fieldName].splice(idx, 1);
-          } else {
-            selectedValues[fieldName].push(val);
-          }
+    // Chips & Meetup selection
+    const selected = { musik: [], film: [], makanan: [] };
+    document.querySelectorAll(".chips").forEach((wrap) => {
+      const group = wrap.dataset.group;
+      wrap.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("selected");
+          const val = btn.textContent.trim();
+          const idx = selected[group].indexOf(val);
+          if (idx > -1) selected[group].splice(idx, 1);
+          else selected[group].push(val);
         });
       });
     });
 
-    // Mini game
-    const gameArea = document.getElementById("gameArea");
-    const basket = document.getElementById("basket");
-    const scoreText = document.getElementById("scoreText");
-    const toFormBtn = document.getElementById("toFormBtn");
+    let selectedMeetup = "";
+    document.querySelectorAll("#meetupGrid .choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#meetupGrid .choice-btn").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedMeetup = btn.textContent.trim();
+      });
+    });
 
-    function moveBasket(clientX) {
-      const rect = gameArea.getBoundingClientRect();
-      const x = Math.max(32, Math.min(rect.width - 32, clientX - rect.left));
-      basket.style.left = `${x}px`;
+    // Mini game pixel
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreText = document.getElementById("scoreText");
+    let basketX = canvas.width / 2 - 22;
+    let items = [];
+    let score = 0;
+    let rafId = null;
+    let spawnId = null;
+    const targetScore = 8;
+
+    function drawBasket() {
+      ctx.fillStyle = "#5c392c";
+      ctx.fillRect(basketX, 198, 44, 6);
+      ctx.fillStyle = "#7a4e3e";
+      ctx.fillRect(basketX + 4, 204, 36, 12);
+      ctx.fillStyle = "#e8d2cb";
+      ctx.fillRect(basketX + 8, 208, 28, 3);
     }
 
-    gameArea.addEventListener("pointermove", (e) => moveBasket(e.clientX));
-    gameArea.addEventListener("pointerdown", (e) => moveBasket(e.clientX));
+    function drawItem(item) {
+      const { x, y, type } = item;
+      if (type === "coffee") {
+        ctx.fillStyle = "#4d2f24";
+        ctx.fillRect(x, y, 14, 14);
+        ctx.fillStyle = "#f2d6d0";
+        ctx.fillRect(x + 2, y + 4, 10, 4);
+      } else if (type === "star") {
+        ctx.fillStyle = "#c95b72";
+        ctx.fillRect(x + 5, y, 4, 14);
+        ctx.fillRect(x, y + 5, 14, 4);
+        ctx.fillStyle = "#4d2f24";
+        ctx.fillRect(x + 5, y + 5, 4, 4);
+      } else {
+        ctx.fillStyle = "#4d2f24";
+        ctx.fillRect(x, y + 2, 16, 4);
+        ctx.fillRect(x, y + 8, 16, 4);
+        ctx.fillStyle = "#e8c4c9";
+        ctx.fillRect(x + 2, y + 6, 12, 2);
+      }
+    }
 
-    function spawnDrop() {
-      const drop = document.createElement("div");
-      drop.className = "drop";
-      drop.style.left = `${Math.random() * (gameArea.clientWidth - 20)}px`;
-      gameArea.appendChild(drop);
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawBasket();
 
-      let y = -20;
-      const fall = setInterval(() => {
-        y += 4.5;
-        drop.style.top = `${y}px`;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed;
+        drawItem(it);
 
-        const dRect = drop.getBoundingClientRect();
-        const bRect = basket.getBoundingClientRect();
         const caught =
-          dRect.bottom >= bRect.top &&
-          dRect.top <= bRect.bottom &&
-          dRect.right >= bRect.left &&
-          dRect.left <= bRect.right;
+          it.y + 14 >= 198 &&
+          it.y <= 216 &&
+          it.x + 14 >= basketX &&
+          it.x <= basketX + 44;
 
         if (caught) {
+          items.splice(i, 1);
           score += 1;
-          scoreText.textContent = `${Math.min(score, 6)} / 6`;
-          if (score >= 6) toFormBtn.disabled = false;
-          drop.remove();
-          clearInterval(fall);
-        } else if (y > gameArea.clientHeight) {
-          drop.remove();
-          clearInterval(fall);
+          scoreText.textContent = `${Math.min(score, targetScore)} / ${targetScore}`;
+          if (score >= targetScore) {
+            stopGame();
+            setTimeout(() => showSlide(2), 350);
+            return;
+          }
+        } else if (it.y > canvas.height) {
+          items.splice(i, 1);
         }
-      }, 25);
+      }
+      rafId = requestAnimationFrame(loop);
     }
 
     function startGame() {
       stopGame();
-      gameTimer = setInterval(spawnDrop, 700);
+      score = 0;
+      items = [];
+      scoreText.textContent = `0 / ${targetScore}`;
+      spawnId = setInterval(() => {
+        const types = ["coffee", "star", "cookie"];
+        items.push({
+          x: Math.random() * (canvas.width - 24) + 6,
+          y: -18,
+          speed: 2.2 + Math.random() * 1.4,
+          type: types[Math.floor(Math.random() * types.length)]
+        });
+      }, 680);
+      loop();
     }
 
     function stopGame() {
-      if (gameTimer) clearInterval(gameTimer);
-      gameArea.querySelectorAll(".drop").forEach((el) => el.remove());
+      if (rafId) cancelAnimationFrame(rafId);
+      if (spawnId) clearInterval(spawnId);
     }
 
-    toFormBtn.addEventListener("click", () => showSlide(2));
-    document.getElementById("skipGameBtn").addEventListener("click", () => showSlide(2));
-    document.getElementById("toFinalBtn").addEventListener("click", () => showSlide(3));
+    document.getElementById("moveLeft").addEventListener("click", () => {
+      basketX = Math.max(4, basketX - 38);
+    });
+    document.getElementById("moveRight").addEventListener("click", () => {
+      basketX = Math.min(canvas.width - 48, basketX + 38);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      basketX = Math.max(4, Math.min(canvas.width - 48, relX - 22));
+    });
 
-    // Tombol tidak dodge
-    const finalArena = document.getElementById("finalArena");
+    // Tombol Tidak kabur + teks gantian
     const btnTidak = document.getElementById("btnTidak");
-    const hintText = document.getElementById("hintText");
-    const messages = [
-      "Ah salah pencet kali, yang bener.",
-      "Coba pencet yang satunya aja.",
-      "Nggak usah dipencet yang ini."
+    const finalHint = document.getElementById("finalHint");
+    const hintList = [
+      "Ah salah pencet kali",
+      "Yang bener aja",
+      "Coba pencet yang satunya aja",
+      "Nggak usah dipencet yang ini"
     ];
-    let msgIndex = 0;
+    let hintIdx = 0;
 
     function dodgeTidak() {
       playTing();
-      const maxX = Math.max(20, finalArena.clientWidth - btnTidak.offsetWidth - 24);
-      const maxY = Math.max(12, finalArena.clientHeight - btnTidak.offsetHeight - 20);
-      const x = Math.random() * maxX - maxX / 2;
-      const y = Math.random() * maxY - maxY / 2;
-      btnTidak.style.transform = `translate(${x}px, ${y}px)`;
-      hintText.textContent = messages[msgIndex % messages.length];
-      msgIndex += 1;
+      finalHint.textContent = hintList[hintIdx % hintList.length];
+      hintIdx += 1;
+      const moveX = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 75);
+      const moveY = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 65);
+      btnTidak.style.transform = `translate(${moveX}px, ${moveY}px)`;
     }
 
     btnTidak.addEventListener("mouseenter", dodgeTidak);
@@ -544,28 +872,41 @@
       dodgeTidak();
     });
 
+    // Tombol Iya -> ringkasan
+    const summaryBox = document.getElementById("summaryBox");
+    const btnCopy = document.getElementById("btnCopy");
+
     document.getElementById("btnIya").addEventListener("click", () => {
-      const getFormatted = (key) => {
-        const chips = selectedValues[key].join(", ");
-        const custom = document.getElementById(key).value.trim();
+      const fmt = (group, inputId) => {
+        const chips = selected[group].join(", ");
+        const custom = document.getElementById(inputId).value.trim();
         if (chips && custom) return `${chips}, ${custom}`;
         return chips || custom || "-";
       };
+      const ketemuCustom = document.getElementById("inputKetemu").value.trim();
+      const ketemu = ketemuCustom || selectedMeetup || "-";
 
-      const musik = getFormatted("musik");
-      const film = getFormatted("film");
-      const makanan = getFormatted("makanan");
-      const ketemu = document.getElementById("ketemu").value.trim() || "-";
-
-      const box = document.getElementById("resultBox");
-      box.style.display = "block";
-      box.textContent =
-        `Sip, temenan ya.\n` +
-        `Musik: ${musik}\n` +
-        `Film: ${film}\n` +
-        `Makanan: ${makanan}\n` +
+      const text =
+        `Sip, temenan ya.\n\n` +
+        `Musik: ${fmt("musik", "inputMusik")}\n` +
+        `Film / series: ${fmt("film", "inputFilm")}\n` +
+        `Makanan: ${fmt("makanan", "inputMakanan")}\n` +
         `Rencana ketemu: ${ketemu}`;
-      hintText.textContent = "";
+
+      summaryBox.textContent = text;
+      summaryBox.style.display = "block";
+      btnCopy.style.display = "block";
+      finalHint.textContent = "";
+      btnTidak.style.display = "none";
+    });
+
+    btnCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryBox.textContent);
+        btnCopy.textContent = "Tersalin";
+      } catch (e) {
+        btnCopy.textContent = "Gagal salin otomatis";
+      }
     });
   </script>
 </body>
