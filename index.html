@@ -1,4 +1,4 @@
-<!-- always-daniel-caesar-v3 -->
+<!-- always-daniel-caesar-v5 -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -55,10 +55,7 @@
       box-shadow: 0 6px 18px rgba(56, 34, 27, 0.08);
       backdrop-filter: blur(6px);
     }
-    .audio-title {
-      font-weight: 600;
-      white-space: nowrap;
-    }
+    .audio-title { font-weight: 600; white-space: nowrap; }
     .audio-btn {
       display: inline-flex;
       align-items: center;
@@ -80,11 +77,7 @@
       stroke-width: 1.9;
     }
 
-    .wrapper {
-      width: 100%;
-      max-width: 440px;
-      margin-top: 34px;
-    }
+    .wrapper { width: 100%; max-width: 440px; margin-top: 34px; }
 
     .card {
       width: 100%;
@@ -251,12 +244,7 @@
       touch-action: none;
     }
 
-    .game-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .game-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 
     .skip-link {
       background: none;
@@ -267,19 +255,8 @@
       cursor: pointer;
     }
 
-    .slide-title {
-      margin: 0 0 6px;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .slide-sub {
-      margin: 0 0 18px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .slide-title { margin: 0 0 6px; font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .slide-sub { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
 
     .q-card {
       background: #fff;
@@ -290,20 +267,9 @@
       text-align: left;
     }
 
-    .q-label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
+    .q-label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chip {
       border: 1px solid var(--line);
       background: #fff;
@@ -314,12 +280,7 @@
       font-weight: 500;
       cursor: pointer;
     }
-
-    .chip.selected {
-      background: var(--choco-2);
-      color: #fff;
-      border-color: var(--choco-2);
-    }
+    .chip.selected { background: var(--choco-2); color: #fff; border-color: var(--choco-2); }
 
     .text-input {
       width: 100%;
@@ -333,13 +294,7 @@
       outline: none;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .choice-btn {
       border: 1px solid var(--line);
       background: #fff;
@@ -350,20 +305,9 @@
       font-weight: 500;
       cursor: pointer;
     }
+    .choice-btn.selected { background: var(--choco-2); color: #fff; border-color: var(--choco-2); }
 
-    .choice-btn.selected {
-      background: var(--choco-2);
-      color: #fff;
-      border-color: var(--choco-2);
-    }
-
-    .final-hint {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      min-height: 20px;
-      margin: -4px 0 14px;
-    }
+    .final-hint { font-size: 13px; font-weight: 600; color: var(--ink); min-height: 20px; margin: -4px 0 14px; }
 
     .final-arena {
       position: relative;
@@ -384,9 +328,66 @@
       transition: transform 0.16s ease;
     }
 
+    /* Stage Selebrasi Akhir (Pixel jalan + nebar bunga + yey) */
+    .yay-stage {
+      display: none;
+      height: 152px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #faeef2 0%, #f6e7ed 84%, #dfd4d2 84%, #dfd4d2 100%);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .yay-stage.active { display: block; }
+
+    .yay-walker {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+      animation: yayWalk 4.5s ease-in-out infinite;
+    }
+    @keyframes yayWalk {
+      0% { transform: translateX(-150px); }
+      45% { transform: translateX(-50%); }
+      65% { transform: translateX(-50%); }
+      90% { transform: translateX(60px); }
+      100% { transform: translateX(-150px); }
+    }
+
+    .yay-bubble {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #4d342c;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      animation: bob 0.45s ease-in-out infinite alternate;
+    }
+
+    .petal {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 10px;
+      image-rendering: pixelated;
+      z-index: 2;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(165px) rotate(180deg); opacity: 0.9; }
+    }
+
     .summary-box {
       display: none;
-      margin-top: 18px;
+      margin-top: 16px;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -398,35 +399,16 @@
     }
 
     .footer-progress { margin-top: 14px; padding: 0 4px; }
-    .footer-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    .track {
-      width: 100%;
-      height: 5px;
-      background: #e8dce0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .fill {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, #b57c8c 0%, #4b2b21 100%);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .footer-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .track { width: 100%; height: 5px; background: #e8dce0; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; width: 20%; background: linear-gradient(90deg, #b57c8c 0%, #4b2b21 100%); border-radius: 999px; transition: width 0.35s ease; }
   </style>
 </head>
 <body>
   <audio id="bgMusic" src="./lagu.mp3" autoplay loop preload="auto"></audio>
 
   <div class="audio-wrap">
-    <span class="audio-title">Always Daniel Caesar</span>
+    <span class="audio-title">Always – Daniel Caesar</span>
     <button class="audio-btn" id="audioToggle" type="button">
       <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span id="audioText">Putar</span>
@@ -438,7 +420,6 @@
       <!-- Slide 1: INTRO -->
       <section class="slide active" data-step="0">
         <div class="center"><span class="pill">INTRO</span></div>
-
         <div class="stage">
           <div class="walker">
             <div class="halo-bubble">halo</div>
@@ -464,7 +445,6 @@
             </svg>
           </div>
         </div>
-
         <div class="inner-box">
           <h2>Halo.</h2>
           <p>Halo, perkenalkan nama aku Reza.</p>
@@ -474,7 +454,6 @@
             Baru sekarang berani buat nge-chat dan ngajak temenan.
           </p>
         </div>
-
         <button class="btn-primary" id="btnToGame" type="button">Lanjut</button>
       </section>
 
@@ -483,19 +462,15 @@
         <p class="game-desc">
           Geser keranjang ke kiri atau kanan untuk menangkap kopi, bintang, dan cookie pixel yang jatuh.
         </p>
-
         <div class="game-hud">
           <span id="scoreText">0 / 8</span>
           <span>PLAY</span>
         </div>
-
         <canvas class="game-canvas" id="gameCanvas" width="380" height="230"></canvas>
-
         <div class="game-controls">
           <button class="btn-secondary" id="moveLeft" type="button">Kiri</button>
           <button class="btn-secondary" id="moveRight" type="button">Kanan</button>
         </div>
-
         <div class="center">
           <button class="skip-link" id="btnSkipGame" type="button">Lewati</button>
         </div>
@@ -507,7 +482,6 @@
           <h2 class="slide-title">Sedikit tentang kamu</h2>
           <p class="slide-sub">Pilih atau ketik bebas aja.</p>
         </div>
-
         <div class="q-card">
           <span class="q-label">Musik favorit (genre / lagu / musisi)</span>
           <div class="chips" data-group="musik">
@@ -519,7 +493,6 @@
           </div>
           <input class="text-input" id="inputMusik" type="text" placeholder="Atau tulis lagu / musisi favorit..." />
         </div>
-
         <div class="q-card">
           <span class="q-label">Film atau series yang lagi disuka</span>
           <div class="chips" data-group="film">
@@ -531,7 +504,6 @@
           </div>
           <input class="text-input" id="inputFilm" type="text" placeholder="Atau tulis judul film / series..." />
         </div>
-
         <div class="q-card">
           <span class="q-label">Makanan favorit</span>
           <div class="chips" data-group="makanan">
@@ -542,7 +514,6 @@
           </div>
           <input class="text-input" id="inputMakanan" type="text" placeholder="Atau tulis makanan favorit..." />
         </div>
-
         <button class="btn-primary" id="btnToNext" type="button">Lanjut</button>
       </section>
 
@@ -552,16 +523,13 @@
         <h2 class="slide-title" style="font-size: 22px; margin-bottom: 18px;">
           Kalau suatu saat kita memang bisa ketemu, kamu maunya gimana?
         </h2>
-
         <div class="grid-2" id="meetupGrid">
           <button type="button" class="choice-btn">Ngopi santai</button>
           <button type="button" class="choice-btn">Jalan sore</button>
           <button type="button" class="choice-btn">Makan bareng</button>
           <button type="button" class="choice-btn">Nonton</button>
         </div>
-
         <input class="text-input" id="inputKetemu" type="text" placeholder="Atau ide lain..." style="margin-bottom: 16px;" />
-
         <button class="btn-primary" id="btnToFinal" type="button">Lanjut</button>
       </section>
 
@@ -580,6 +548,28 @@
         <div class="final-arena">
           <button class="btn-primary" id="btnIya" type="button">Iya</button>
           <button class="btn-secondary" id="btnTidak" type="button">Tidak</button>
+        </div>
+
+        <div class="yay-stage" id="yayStage" aria-hidden="true">
+          <div class="yay-walker">
+            <div class="yay-bubble">yey!</div>
+            <svg class="pixel-art" viewBox="0 0 16 18" shape-rendering="crispEdges">
+              <rect x="3" y="1" width="10" height="3" fill="#3a231c"/>
+              <rect x="2" y="3" width="2" height="2" fill="#3a231c"/>
+              <rect x="12" y="3" width="2" height="2" fill="#3a231c"/>
+              <rect x="4" y="4" width="8" height="5" fill="#f7d5bd"/>
+              <rect x="5" y="6" width="1" height="1" fill="#2d1a14"/>
+              <rect x="10" y="6" width="1" height="1" fill="#2d1a14"/>
+              <rect x="4" y="7" width="1" height="1" fill="#eb9aa9"/>
+              <rect x="11" y="7" width="1" height="1" fill="#eb9aa9"/>
+              <rect x="7" y="7" width="2" height="1" fill="#a86454"/>
+              <rect x="4" y="9" width="8" height="5" fill="#e89cb1"/>
+              <rect x="2" y="9" width="2" height="3" fill="#e89cb1"/>
+              <rect x="12" y="9" width="2" height="3" fill="#e89cb1"/>
+              <rect x="4" y="14" width="3" height="3" fill="#46281f"/>
+              <rect x="9" y="14" width="3" height="3" fill="#46281f"/>
+            </svg>
+          </div>
         </div>
 
         <div class="summary-box" id="summaryBox"></div>
@@ -652,6 +642,24 @@
           gain.connect(audioCtx.destination);
           osc.start(audioCtx.currentTime + i * 0.05);
           osc.stop(audioCtx.currentTime + i * 0.05 + 0.15);
+        });
+      } catch (e) {}
+    }
+
+    function playYay() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.045, audioCtx.currentTime + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.07 + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.07);
+          osc.stop(audioCtx.currentTime + i * 0.07 + 0.19);
         });
       } catch (e) {}
     }
@@ -813,8 +821,23 @@
       dodge();
     });
 
+    const yayStage = document.getElementById("yayStage");
     const summaryBox = document.getElementById("summaryBox");
     const btnCopy = document.getElementById("btnCopy");
+
+    function spawnPetals() {
+      yayStage.querySelectorAll(".petal").forEach((el) => el.remove());
+      const colors = ["#e89cb1", "#f3c4d0", "#b87c6a", "#f7d5bd"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = `${Math.random() * 94}%`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
+        p.style.animationDelay = `${Math.random() * 1.2}s`;
+        yayStage.appendChild(p);
+      }
+    }
 
     document.getElementById("btnIya").addEventListener("click", () => {
       const fmt = (g, id) => {
@@ -834,6 +857,10 @@
       btnCopy.style.display = "block";
       finalHint.textContent = "";
       btnTidak.style.display = "none";
+
+      yayStage.classList.add("active");
+      spawnPetals();
+      playYay();
     });
 
     btnCopy.addEventListener("click", async () => {
