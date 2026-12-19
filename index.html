@@ -1,3 +1,4 @@
+<!-- always-daniel-caesar-v3 -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,16 +7,15 @@
   <title>Website Interaktif Pink & Cokelat</title>
   <style>
     :root {
-      --bg-pink: #f8e3eb;
-      --bg-cream: #fcf7f4;
+      --bg-1: #f8e3eb;
+      --bg-2: #f9eff2;
+      --bg-3: #f4e6eb;
       --card: #fffaf8;
-      --inner-card: #ffffff;
+      --inner: #ffffff;
       --ink: #38221b;
       --muted: #6e5850;
       --line: #ebd8d1;
-      --chip-bg: #ffffff;
-      --chip-border: #ead5cd;
-      --badge-bg: #f6e1e9;
+      --badge: #f6e1e9;
       --choco-1: #6b4335;
       --choco-2: #41261d;
     }
@@ -29,7 +29,7 @@
       background:
         radial-gradient(circle at 12% 18%, #f4d6e3 0%, transparent 45%),
         radial-gradient(circle at 88% 82%, #f1dbe4 0%, transparent 42%),
-        linear-gradient(135deg, #f7e4ec 0%, #f9eff2 52%, #f4e6eb 100%);
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       color: var(--ink);
       display: flex;
       align-items: center;
@@ -38,53 +38,66 @@
       overflow-x: hidden;
     }
 
-    /* Tombol Lagu Pojok Kanan Atas */
-    .audio-btn {
+    .audio-wrap {
       position: fixed;
       top: 16px;
       right: 16px;
       z-index: 50;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
-      padding: 8px 14px;
+      padding: 7px 12px 7px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
+      font-size: 12.5px;
       box-shadow: 0 6px 18px rgba(56, 34, 27, 0.08);
       backdrop-filter: blur(6px);
-      transition: transform 0.15s ease;
     }
-    .audio-btn:active { transform: scale(0.96); }
-    .audio-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+    .audio-title {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      background: #fffaf8;
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .audio-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+    }
 
-    /* Wrapper & Progress Bawah */
     .wrapper {
       width: 100%;
       max-width: 440px;
-      margin-top: 24px;
+      margin-top: 34px;
     }
 
     .card {
       width: 100%;
       background: var(--card);
-      border: 1px solid rgba(235, 216, 209, 0.85);
+      border: 1px solid rgba(235, 216, 209, 0.9);
       border-radius: 26px;
       padding: 28px 24px;
       box-shadow: 0 22px 50px rgba(84, 52, 41, 0.09);
       position: relative;
       overflow: hidden;
-      min-height: 280px;
     }
 
-    .slide {
-      display: none;
-      animation: fadeUp 0.35s ease;
-    }
+    .slide { display: none; animation: fadeUp 0.35s ease; }
     .slide.active { display: block; }
 
     @keyframes fadeUp {
@@ -92,9 +105,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .center { text-align: center; }
+
     .pill {
       display: inline-block;
-      background: var(--badge-bg);
+      background: var(--badge);
       color: #6b3b4a;
       font-size: 11px;
       font-weight: 700;
@@ -104,41 +119,9 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    .center { text-align: center; }
 
-    /* Tombol Cokelat Gradasi */
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 20px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-      background: linear-gradient(180deg, var(--choco-1) 0%, var(--choco-2) 100%);
-      box-shadow: 0 8px 20px rgba(65, 38, 29, 0.22);
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn-secondary:hover { background: #fbf4f1; }
-
-    /* Stage Pixel Intro */
     .stage {
-      height: 152px;
+      height: 156px;
       border-radius: 18px;
       background: linear-gradient(180deg, #faeef2 0%, #f6e7ed 84%, #dfd4d2 84%, #dfd4d2 100%);
       border: 1px solid var(--line);
@@ -154,16 +137,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform: translateX(-50%);
-      animation: walkCycle 6s ease-in-out infinite;
+      animation: walkCycle 6.5s ease-in-out infinite;
     }
 
     @keyframes walkCycle {
-      0% { transform: translateX(-140px); }
+      0% { transform: translateX(-165px); }
       35% { transform: translateX(-50%); }
-      65% { transform: translateX(-50%); }
-      85% { transform: translateX(35px); }
-      100% { transform: translateX(-140px); }
+      68% { transform: translateX(-50%); }
+      88% { transform: translateX(65px); }
+      100% { transform: translateX(-165px); }
     }
 
     .halo-bubble {
@@ -174,9 +156,9 @@
       padding: 2px 12px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 8px;
-      box-shadow: 0 3px 0 rgba(56, 34, 27, 0.1);
-      animation: bob 0.6s ease-in-out infinite alternate;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 0 rgba(56, 34, 27, 0.12);
+      animation: bob 0.55s ease-in-out infinite alternate;
     }
 
     @keyframes bob {
@@ -184,9 +166,12 @@
       to { transform: translateY(-3px); }
     }
 
-    .pixel-svg {
-      width: 64px;
-      height: 72px;
+    .pixel-art {
+      width: 68px;
+      height: 76px;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
       shape-rendering: crispEdges;
       animation: stepBounce 0.45s steps(2) infinite;
     }
@@ -197,7 +182,7 @@
     }
 
     .inner-box {
-      background: var(--inner-card);
+      background: var(--inner);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 20px 18px;
@@ -205,21 +190,34 @@
       text-align: left;
     }
 
-    .inner-box h2 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .inner-box p {
-      margin: 0 0 10px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
+    .inner-box h2 { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+    .inner-box p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
     .inner-box p:last-child { margin-bottom: 0; }
 
-    /* Slide 2: Mini Game */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(180deg, var(--choco-1) 0%, var(--choco-2) 100%);
+      box-shadow: 0 8px 20px rgba(65, 38, 29, 0.22);
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .game-desc {
       text-align: center;
       font-size: 13.5px;
@@ -239,7 +237,6 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       margin-bottom: 12px;
-      color: var(--ink);
     }
 
     .game-canvas {
@@ -250,6 +247,7 @@
       border-radius: 16px;
       display: block;
       margin-bottom: 12px;
+      image-rendering: pixelated;
       touch-action: none;
     }
 
@@ -261,7 +259,6 @@
     }
 
     .skip-link {
-      display: inline-block;
       background: none;
       border: none;
       color: var(--muted);
@@ -270,10 +267,9 @@
       cursor: pointer;
     }
 
-    /* Slide 3: Sedikit tentang kamu */
     .slide-title {
       margin: 0 0 6px;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -281,7 +277,7 @@
 
     .slide-sub {
       margin: 0 0 18px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
 
@@ -299,7 +295,6 @@
       font-size: 13.5px;
       font-weight: 700;
       margin-bottom: 10px;
-      color: var(--ink);
     }
 
     .chips {
@@ -310,16 +305,16 @@
     }
 
     .chip {
-      border: 1px solid var(--chip-border);
-      background: var(--chip-bg);
+      border: 1px solid var(--line);
+      background: #fff;
       color: var(--ink);
       border-radius: 999px;
       padding: 6px 13px;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
+
     .chip.selected {
       background: var(--choco-2);
       color: #fff;
@@ -337,9 +332,7 @@
       background: #fffdfd;
       outline: none;
     }
-    .text-input:focus { border-color: var(--choco-1); }
 
-    /* Slide 4: Meetup Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -356,20 +349,12 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
+
     .choice-btn.selected {
       background: var(--choco-2);
       color: #fff;
       border-color: var(--choco-2);
-    }
-
-    /* Slide 5: Terakhir */
-    .final-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 0 0 18px;
     }
 
     .final-hint {
@@ -377,7 +362,7 @@
       font-weight: 600;
       color: var(--ink);
       min-height: 20px;
-      margin: -6px 0 14px;
+      margin: -4px 0 14px;
     }
 
     .final-arena {
@@ -389,12 +374,7 @@
       min-height: 58px;
     }
 
-    #btnIya {
-      width: auto;
-      min-width: 118px;
-      padding: 13px 28px;
-    }
-
+    #btnIya { width: auto; min-width: 118px; padding: 13px 28px; }
     #btnTidak {
       min-width: 118px;
       padding: 13px 24px;
@@ -404,7 +384,6 @@
       transition: transform 0.16s ease;
     }
 
-    /* Ringkasan Setelah Iya */
     .summary-box {
       display: none;
       margin-top: 18px;
@@ -416,14 +395,9 @@
       font-size: 13px;
       line-height: 1.65;
       white-space: pre-line;
-      color: var(--ink);
     }
 
-    /* Progress bar bawah */
-    .footer-progress {
-      margin-top: 14px;
-      padding: 0 4px;
-    }
+    .footer-progress { margin-top: 14px; padding: 0 4px; }
     .footer-meta {
       display: flex;
       justify-content: space-between;
@@ -451,42 +425,38 @@
 <body>
   <audio id="bgMusic" src="./lagu.mp3" autoplay loop preload="auto"></audio>
 
-  <button class="audio-btn" id="audioToggle" type="button">
-    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    <span id="audioText">Putar lagu</span>
-  </button>
+  <div class="audio-wrap">
+    <span class="audio-title">Always Daniel Caesar</span>
+    <button class="audio-btn" id="audioToggle" type="button">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span id="audioText">Putar</span>
+    </button>
+  </div>
 
   <div class="wrapper">
-    <main class="card" id="mainCard">
+    <main class="card">
       <!-- Slide 1: INTRO -->
       <section class="slide active" data-step="0">
-        <div class="center">
-          <span class="pill">INTRO</span>
-        </div>
+        <div class="center"><span class="pill">INTRO</span></div>
 
         <div class="stage">
           <div class="walker">
             <div class="halo-bubble">halo</div>
-            <svg class="pixel-svg" viewBox="0 0 16 18" shape-rendering="crispEdges" aria-label="Karakter pixel Reza">
-              <!-- Rambut -->
+            <svg class="pixel-art" viewBox="0 0 16 18" shape-rendering="crispEdges" aria-label="Karakter Reza">
               <rect x="3" y="1" width="10" height="3" fill="#3a231c"/>
               <rect x="2" y="3" width="2" height="2" fill="#3a231c"/>
               <rect x="12" y="3" width="2" height="2" fill="#3a231c"/>
-              <!-- Wajah -->
               <rect x="4" y="4" width="8" height="5" fill="#f7d5bd"/>
-              <!-- Mata & Pipi -->
               <rect x="5" y="6" width="1" height="1" fill="#2d1a14"/>
               <rect x="10" y="6" width="1" height="1" fill="#2d1a14"/>
               <rect x="4" y="7" width="1" height="1" fill="#eb9aa9"/>
               <rect x="11" y="7" width="1" height="1" fill="#eb9aa9"/>
               <rect x="7" y="7" width="2" height="1" fill="#a86454"/>
-              <!-- Baju Pink -->
               <rect x="4" y="9" width="8" height="5" fill="#e89cb1"/>
               <rect x="2" y="10" width="2" height="3" fill="#e89cb1"/>
               <rect x="12" y="10" width="2" height="3" fill="#e89cb1"/>
               <rect x="2" y="13" width="2" height="1" fill="#f7d5bd"/>
               <rect x="12" y="13" width="2" height="1" fill="#f7d5bd"/>
-              <!-- Kaki Cokelat -->
               <rect x="4" y="14" width="3" height="3" fill="#46281f"/>
               <rect x="9" y="14" width="3" height="3" fill="#46281f"/>
               <rect x="3" y="16" width="4" height="1" fill="#2d1a14"/>
@@ -601,13 +571,13 @@
         <h2 class="slide-title" style="font-size: 25px; margin-bottom: 10px;">
           Mau berteman nggak?
         </h2>
-        <p class="final-sub">
+        <p class="slide-sub" style="margin-bottom: 14px;">
           Yakin nih nggak mau berteman sama orang yang setara Jefri Nichol?
         </p>
 
         <div class="final-hint" id="finalHint"></div>
 
-        <div class="final-arena" id="finalArena">
+        <div class="final-arena">
           <button class="btn-primary" id="btnIya" type="button">Iya</button>
           <button class="btn-secondary" id="btnTidak" type="button">Tidak</button>
         </div>
@@ -632,77 +602,56 @@
 
   <script>
     const slides = [...document.querySelectorAll(".slide")];
-    const stepText = document.getElementById("stepText");
-    const percentText = document.getElementById("percentText");
-    const progressFill = document.getElementById("progressFill");
-
     const audio = document.getElementById("bgMusic");
     const audioToggle = document.getElementById("audioToggle");
     const audioText = document.getElementById("audioText");
-
-    let currentStep = 0;
     let audioCtx = null;
 
-    function updateProgress(step) {
-      const total = slides.length;
-      const pct = Math.round(((step + 1) / total) * 100);
-      stepText.textContent = `${step + 1} / ${total}`;
-      percentText.textContent = `${pct}%`;
-      progressFill.style.width = `${pct}%`;
-    }
-
     function showSlide(step) {
-      currentStep = step;
       slides.forEach((s, i) => s.classList.toggle("active", i === step));
-      updateProgress(step);
-      if (step === 1) startGame();
-      else stopGame();
+      const pct = Math.round(((step + 1) / slides.length) * 100);
+      document.getElementById("stepText").textContent = `${step + 1} / ${slides.length}`;
+      document.getElementById("percentText").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      if (step === 1) startGame(); else stopGame();
     }
 
     async function tryPlayAudio() {
       try {
         await audio.play();
-        audioText.textContent = "Jeda lagu";
+        audioText.textContent = "Jeda";
       } catch (e) {
-        audioText.textContent = "Putar lagu";
+        audioText.textContent = "Putar";
       }
     }
 
     window.addEventListener("load", tryPlayAudio);
-    document.addEventListener("pointerdown", () => {
-      if (audio.paused) tryPlayAudio();
-    }, { once: true });
+    document.addEventListener("pointerdown", () => { if (audio.paused) tryPlayAudio(); }, { once: true });
 
     audioToggle.addEventListener("click", async (e) => {
       e.stopPropagation();
       if (audio.paused) {
-        try {
-          await audio.play();
-          audioText.textContent = "Jeda lagu";
-        } catch (err) {
-          audioText.textContent = "Putar lagu";
-        }
+        await tryPlayAudio();
       } else {
         audio.pause();
-        audioText.textContent = "Putar lagu";
+        audioText.textContent = "Putar";
       }
     });
 
     function playTing() {
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [880, 1174, 1568];
-        notes.forEach((freq, idx) => {
+        [880, 1174, 1568].forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = "triangle";
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + idx * 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.05 + 0.14);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + i * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.05 + 0.14);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-          osc.start(audioCtx.currentTime + idx * 0.05);
-          osc.stop(audioCtx.currentTime + idx * 0.05 + 0.15);
+          osc.start(audioCtx.currentTime + i * 0.05);
+          osc.stop(audioCtx.currentTime + i * 0.05 + 0.15);
         });
       } catch (e) {}
     }
@@ -715,7 +664,6 @@
     document.getElementById("btnToNext").addEventListener("click", () => showSlide(3));
     document.getElementById("btnToFinal").addEventListener("click", () => showSlide(4));
 
-    // Chips & Meetup selection
     const selected = { musik: [], film: [], makanan: [] };
     document.querySelectorAll(".chips").forEach((wrap) => {
       const group = wrap.dataset.group;
@@ -739,7 +687,6 @@
       });
     });
 
-    // Mini game pixel
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const scoreText = document.getElementById("scoreText");
@@ -759,8 +706,8 @@
       ctx.fillRect(basketX + 8, 208, 28, 3);
     }
 
-    function drawItem(item) {
-      const { x, y, type } = item;
+    function drawItem(it) {
+      const { x, y, type } = it;
       if (type === "coffee") {
         ctx.fillStyle = "#4d2f24";
         ctx.fillRect(x, y, 14, 14);
@@ -784,25 +731,22 @@
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawBasket();
-
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
         it.y += it.speed;
         drawItem(it);
-
         const caught =
           it.y + 14 >= 198 &&
           it.y <= 216 &&
           it.x + 14 >= basketX &&
           it.x <= basketX + 44;
-
         if (caught) {
           items.splice(i, 1);
           score += 1;
           scoreText.textContent = `${Math.min(score, targetScore)} / ${targetScore}`;
           if (score >= targetScore) {
             stopGame();
-            setTimeout(() => showSlide(2), 350);
+            setTimeout(() => showSlide(2), 300);
             return;
           }
         } else if (it.y > canvas.height) {
@@ -841,59 +785,51 @@
       basketX = Math.min(canvas.width - 48, basketX + 38);
     });
     canvas.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const relX = ((e.clientX - rect.left) / rect.width) * canvas.width;
-      basketX = Math.max(4, Math.min(canvas.width - 48, relX - 22));
+      const r = canvas.getBoundingClientRect();
+      basketX = Math.max(4, Math.min(canvas.width - 48, ((e.clientX - r.left) / r.width) * canvas.width - 22));
     });
 
-    // Tombol Tidak kabur + teks gantian
     const btnTidak = document.getElementById("btnTidak");
     const finalHint = document.getElementById("finalHint");
-    const hintList = [
+    const hints = [
       "Ah salah pencet kali",
       "Yang bener aja",
       "Coba pencet yang satunya aja",
       "Nggak usah dipencet yang ini"
     ];
-    let hintIdx = 0;
+    let hIdx = 0;
 
-    function dodgeTidak() {
+    function dodge() {
       playTing();
-      finalHint.textContent = hintList[hintIdx % hintList.length];
-      hintIdx += 1;
-      const moveX = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 75);
-      const moveY = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 65);
-      btnTidak.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      finalHint.textContent = hints[hIdx++ % hints.length];
+      const mx = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * 75);
+      const my = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 65);
+      btnTidak.style.transform = `translate(${mx}px, ${my}px)`;
     }
 
-    btnTidak.addEventListener("mouseenter", dodgeTidak);
+    btnTidak.addEventListener("mouseenter", dodge);
     btnTidak.addEventListener("click", (e) => {
       e.preventDefault();
-      dodgeTidak();
+      dodge();
     });
 
-    // Tombol Iya -> ringkasan
     const summaryBox = document.getElementById("summaryBox");
     const btnCopy = document.getElementById("btnCopy");
 
     document.getElementById("btnIya").addEventListener("click", () => {
-      const fmt = (group, inputId) => {
-        const chips = selected[group].join(", ");
-        const custom = document.getElementById(inputId).value.trim();
+      const fmt = (g, id) => {
+        const chips = selected[g].join(", ");
+        const custom = document.getElementById(id).value.trim();
         if (chips && custom) return `${chips}, ${custom}`;
         return chips || custom || "-";
       };
-      const ketemuCustom = document.getElementById("inputKetemu").value.trim();
-      const ketemu = ketemuCustom || selectedMeetup || "-";
-
-      const text =
+      const ketemu = document.getElementById("inputKetemu").value.trim() || selectedMeetup || "-";
+      summaryBox.textContent =
         `Sip, temenan ya.\n\n` +
         `Musik: ${fmt("musik", "inputMusik")}\n` +
         `Film / series: ${fmt("film", "inputFilm")}\n` +
         `Makanan: ${fmt("makanan", "inputMakanan")}\n` +
         `Rencana ketemu: ${ketemu}`;
-
-      summaryBox.textContent = text;
       summaryBox.style.display = "block";
       btnCopy.style.display = "block";
       finalHint.textContent = "";
