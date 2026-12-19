@@ -95,37 +95,7 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 20px;
-    }
-
-    /* Karakter Pixel Rapi */
-    .pixel-character {
-      width: 48px;
-      height: 64px;
       position: relative;
-      background: 
-        /* rambut */
-        radial-gradient(circle at 10px 6px, #3a261e 8px, transparent 8px),
-        radial-gradient(circle at 38px 6px, #3a261e 8px, transparent 8px);
-    }
-    
-    .pixel-character::before {
-      content: "";
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 28px;
-      height: 24px;
-      background: #ffdbac; /* wajah */
-      box-shadow:
-        /* rambut atas */
-        10px -4px 0 #3a261e,
-        6px -2px 0 #3a261e,
-        -2px 0 0 #3a261e, 30px 0 0 #3a261e,
-        /* mata */
-        6px 10px 0 #3a261e, 18px 10px 0 #3a261e,
-        /* baju */
-        -4px 24px 0 #4a6fa5, 4px 24px 0 #4a6fa5, 12px 24px 0 #4a6fa5, 20px 24px 0 #4a6fa5, 28px 24px 0 #4a6fa5,
-        -4px 34px 0 #4a6fa5, 4px 34px 0 #4a6fa5, 12px 34px 0 #4a6fa5, 20px 34px 0 #4a6fa5, 28px 34px 0 #4a6fa5;
     }
 
     h1, h2 {
@@ -173,12 +143,37 @@
       border-radius: 4px;
     }
 
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 16px; }
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     input, textarea {
@@ -271,10 +266,21 @@
       <button class="audio-btn" id="audioToggle" type="button">Putar lagu</button>
     </div>
 
-    <!-- Slide 1 -->
+    <!-- Slide 1: Pembukaan -->
     <section class="slide active" data-step="0">
       <div class="stage">
-        <div class="pixel-character"></div>
+        <!-- Pixel Art super tajam pakai SVG -->
+        <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <!-- Rambut -->
+          <path d="M4 1h8v2h-8zM3 3h2v2h-2zM11 3h2v2h-2z" fill="#3a261e" />
+          <!-- Muka -->
+          <path d="M4 3h8v6h-8z" fill="#ffdbac" />
+          <!-- Mata -->
+          <rect x="5" y="5" width="2" height="2" fill="#3a261e" />
+          <rect x="9" y="5" width="2" height="2" fill="#3a261e" />
+          <!-- Baju -->
+          <path d="M3 9h10v6h-10z" fill="#4a6fa5" />
+        </svg>
       </div>
       <h1>Halo, perkenalkan nama aku Reza.</h1>
       <p>
@@ -286,7 +292,7 @@
       </div>
     </section>
 
-    <!-- Slide 2 -->
+    <!-- Slide 2: Mini Game -->
     <section class="slide" data-step="1">
       <h2>Tangkap kotak sampai skor 6</h2>
       <p>Gerakkan kotak di bawah untuk mengumpulkan poin: <strong id="scoreText">0 / 6</strong></p>
@@ -299,33 +305,59 @@
       </div>
     </section>
 
-    <!-- Slide 3 -->
+    <!-- Slide 3: Pertanyaan (Chips + Input) -->
     <section class="slide" data-step="2">
       <h2>Bantu aku kenal kamu</h2>
-      <p>Isi santai aja sesuai keinginan kamu.</p>
+      <p>Pilih atau ketik santai aja sesuai keinginan kamu.</p>
+      
       <div class="field">
         <label>Musik yang lagi sering kamu denger?</label>
-        <input id="musik" type="text" placeholder="Contoh: indie, R&B, pop" />
+        <div class="chips" data-target="musik">
+          <span class="chip">Indie</span>
+          <span class="chip">R&B</span>
+          <span class="chip">Pop</span>
+          <span class="chip">Rock</span>
+          <span class="chip">Jazz</span>
+        </div>
+        <input id="musik" type="text" placeholder="Selain itu, suka apa lagi?" />
       </div>
+
       <div class="field">
         <label>Film atau tontonan favorit?</label>
-        <input id="film" type="text" placeholder="Judul film atau series" />
+        <div class="chips" data-target="film">
+          <span class="chip">Action</span>
+          <span class="chip">Romance</span>
+          <span class="chip">Horror</span>
+          <span class="chip">Anime</span>
+          <span class="chip">Series</span>
+        </div>
+        <input id="film" type="text" placeholder="Selain itu, suka apa lagi?" />
       </div>
+
       <div class="field">
         <label>Makanan yang selalu masuk?</label>
-        <input id="makanan" type="text" placeholder="Comfort food kamu" />
+        <div class="chips" data-target="makanan">
+          <span class="chip">Bakso</span>
+          <span class="chip">Mie Ayam</span>
+          <span class="chip">Sate</span>
+          <span class="chip">Sushi</span>
+          <span class="chip">Jajanan Pasar</span>
+        </div>
+        <input id="makanan" type="text" placeholder="Selain itu, suka apa lagi?" />
       </div>
+
       <div class="field">
         <label>Kalau nanti kita ketemu, maunya gimana?</label>
         <textarea id="ketemu" placeholder="Ngopi sebentar, jalan sore, atau santai aja"></textarea>
       </div>
+
       <div class="actions">
         <button class="ghost" data-back="1" type="button">Kembali</button>
         <button class="primary" id="toFinalBtn" type="button">Lanjut</button>
       </div>
     </section>
 
-    <!-- Slide 4 -->
+    <!-- Slide 4: Penutup -->
     <section class="slide" data-step="3">
       <h2>Mau berteman nggak?</h2>
       <p>Yakin nih nggak mau berteman sama orang yang setara Jefri Nichol?</p>
@@ -403,7 +435,27 @@
       btn.addEventListener("click", () => showSlide(Number(btn.dataset.back)));
     });
 
-    // Game logika
+    // Logika Chips (Pilihan) & Input
+    const selectedValues = { musik: [], film: [], makanan: [] };
+    document.querySelectorAll(".chips").forEach((chipContainer) => {
+      const fieldName = chipContainer.dataset.target;
+      const inputEl = document.getElementById(fieldName);
+      
+      chipContainer.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chip.classList.toggle("selected");
+          const val = chip.textContent.trim();
+          const idx = selectedValues[fieldName].indexOf(val);
+          if (idx > -1) {
+            selectedValues[fieldName].splice(idx, 1);
+          } else {
+            selectedValues[fieldName].push(val);
+          }
+        });
+      });
+    });
+
+    // Mini game
     const gameArea = document.getElementById("gameArea");
     const basket = document.getElementById("basket");
     const scoreText = document.getElementById("scoreText");
@@ -493,10 +545,18 @@
     });
 
     document.getElementById("btnIya").addEventListener("click", () => {
-      const musik = document.getElementById("musik").value.trim() || "-";
-      const film = document.getElementById("film").value.trim() || "-";
-      const makanan = document.getElementById("makanan").value.trim() || "-";
+      const getFormatted = (key) => {
+        const chips = selectedValues[key].join(", ");
+        const custom = document.getElementById(key).value.trim();
+        if (chips && custom) return `${chips}, ${custom}`;
+        return chips || custom || "-";
+      };
+
+      const musik = getFormatted("musik");
+      const film = getFormatted("film");
+      const makanan = getFormatted("makanan");
       const ketemu = document.getElementById("ketemu").value.trim() || "-";
+
       const box = document.getElementById("resultBox");
       box.style.display = "block";
       box.textContent =
